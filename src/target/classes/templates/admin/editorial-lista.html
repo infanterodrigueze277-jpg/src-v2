@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{admin/fragments/layout :: head('Gestión de Editoriales')}"></head>
+
+<body>
+  <div th:replace="~{admin/fragments/layout :: sidebar('editoriales')}"></div>
+
+  <div class="main-content">
+    <div th:replace="~{admin/fragments/layout :: topbar('Gestión de Editoriales')}"></div>
+
+    <div class="d-flex justify-content-end mb-4">
+      <a th:href="@{/admin/editoriales/nuevo}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i> Nueva Editorial
+      </a>
+    </div>
+
+    <div class="table-custom">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="editorial : ${editoriales}">
+            <td th:text="${editorial.id}">1</td>
+            <td class="fw-bold" th:text="${editorial.nombre}">Nombre</td>
+            <td>
+              <span th:class="${editorial.activo ? 'badge bg-success' : 'badge bg-secondary'}"
+                th:text="${editorial.activo ? 'Activo' : 'Inactivo'}">
+                Activo
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a th:href="@{/admin/editoriales/editar/{id}(id=${editorial.id})}"
+                  class="btn btn-action btn-outline-primary" title="Editar">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a th:if="${editorial.activo}" th:href="@{/admin/editoriales/desactivar/{id}(id=${editorial.id})}"
+                  class="btn btn-action btn-outline-warning" onclick="return confirm('¿Desactivar editorial?')"
+                  title="Desactivar">
+                  <i class="fas fa-ban"></i>
+                </a>
+                <a th:if="${!editorial.activo}" th:href="@{/admin/editoriales/activar/{id}(id=${editorial.id})}"
+                  class="btn btn-action btn-outline-success" title="Activar">
+                  <i class="fas fa-check-circle"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script th:replace="~{admin/fragments/layout :: scripts}"></script>
+</body>
+
+</html>

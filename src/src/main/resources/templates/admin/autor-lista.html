@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{admin/fragments/layout :: head('Gestión de Autores')}"></head>
+
+<body>
+  <div th:replace="~{admin/fragments/layout :: sidebar('autores')}"></div>
+
+  <div class="main-content">
+    <div th:replace="~{admin/fragments/layout :: topbar('Gestión de Autores')}"></div>
+
+    <div class="d-flex justify-content-end mb-4">
+      <a th:href="@{/admin/autores/nuevo}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i> Nuevo Autor
+      </a>
+    </div>
+
+    <div class="table-custom">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Nacionalidad</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="autor : ${autores}">
+            <td th:text="${autor.id}">1</td>
+            <td class="fw-bold" th:text="${autor.nombre}">Nombre</td>
+            <td th:text="${autor.nacionalidad}">Nacionalidad</td>
+            <td>
+              <span th:class="${autor.activo ? 'badge bg-success' : 'badge bg-secondary'}"
+                th:text="${autor.activo ? 'Activo' : 'Inactivo'}">
+                Activo
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a th:href="@{/admin/autores/editar/{id}(id=${autor.id})}" class="btn btn-action btn-outline-primary"
+                  title="Editar">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a th:if="${autor.activo}" th:href="@{/admin/autores/desactivar/{id}(id=${autor.id})}"
+                  class="btn btn-action btn-outline-warning" onclick="return confirm('¿Desactivar autor?')"
+                  title="Desactivar">
+                  <i class="fas fa-ban"></i>
+                </a>
+                <a th:if="${!autor.activo}" th:href="@{/admin/autores/activar/{id}(id=${autor.id})}"
+                  class="btn btn-action btn-outline-success" title="Activar">
+                  <i class="fas fa-check-circle"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script th:replace="~{admin/fragments/layout :: scripts}"></script>
+</body>
+
+</html>

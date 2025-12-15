@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title th:text="${libro.titulo} + ' - Detalles'">Detalles del Libro</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link th:href="@{/css/home.css}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Navbar (Simplified for details page) -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <i class="fas fa-book-open me-2"></i>Biblioteca
+        </a>
+        <div class="ms-auto">
+          <a href="/" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-2"></i>Volver
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-5">
+      <div class="card shadow-lg border-0 overflow-hidden">
+        <div class="row g-0">
+          <!-- Image Column -->
+          <div
+            class="col-md-4 bg-light d-flex align-items-center justify-content-center p-4"
+          >
+            <img
+              th:src="${libro.imagenUrl != null && !libro.imagenUrl.isEmpty() ? libro.imagenUrl : 'https://via.placeholder.com/400x600?text=Sin+Imagen'}"
+              class="img-fluid rounded shadow-sm"
+              style="max-height: 500px; object-fit: cover"
+              alt="Portada del libro"
+            />
+          </div>
+
+          <!-- Details Column -->
+          <div class="col-md-8">
+            <div class="card-body p-5">
+              <div
+                class="d-flex justify-content-between align-items-start mb-3"
+              >
+                <span
+                  class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2"
+                >
+                  <i class="fas fa-tag me-1"></i
+                  ><span th:text="${libro.categoria.nombre}">Categoría</span>
+                </span>
+                <span
+                  th:class="${'badge rounded-pill px-3 py-2 ' + (libro.disponibles > 0 ? 'bg-success text-white' : 'bg-danger text-white')}"
+                >
+                  <i class="fas fa-box me-1"></i
+                  ><span
+                    th:text="${libro.disponibles > 0 ? 'Disponible' : 'Agotado'}"
+                    >Estado</span
+                  >
+                </span>
+              </div>
+
+              <h1 class="display-5 fw-bold mb-2" th:text="${libro.titulo}">
+                Título del Libro
+              </h1>
+              <h4 class="text-muted mb-4">
+                por
+                <span
+                  class="text-dark fw-semibold"
+                  th:text="${libro.autor.nombre}"
+                  >Autor</span
+                >
+              </h4>
+
+              <div class="mb-4">
+                <h5 class="fw-bold border-bottom pb-2 mb-3">Sinopsis</h5>
+                <p
+                  class="lead fs-6 text-secondary"
+                  th:text="${libro.descripcion != null && !libro.descripcion.isEmpty() ? libro.descripcion : 'No hay descripción disponible para este libro.'}"
+                >
+                  Descripción del libro...
+                </p>
+              </div>
+
+              <div class="row mb-4 g-3">
+                <div class="col-6 col-md-4">
+                  <div class="p-3 bg-light rounded text-center">
+                    <small class="text-muted d-block mb-1">Editorial</small>
+                    <span
+                      class="fw-bold text-dark"
+                      th:text="${libro.editorial != null ? libro.editorial.nombre : '-'}"
+                      >Editorial</span
+                    >
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="p-3 bg-light rounded text-center">
+                    <small class="text-muted d-block mb-1">Año</small>
+                    <span
+                      class="fw-bold text-dark"
+                      th:text="${libro.anioPublicacion != null ? libro.anioPublicacion : '-'}"
+                      >2024</span
+                    >
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="p-3 bg-light rounded text-center">
+                    <small class="text-muted d-block mb-1">ISBN</small>
+                    <span
+                      class="fw-bold text-dark"
+                      th:text="${libro.isbn != null ? libro.isbn : '-'}"
+                      >123-456</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 d-md-flex mt-4">
+                <a
+                  th:if="${user != null && libro.disponibles > 0}"
+                  th:href="@{/prestamos/confirmar/{id}(id=${libro.id})}"
+                  class="btn btn-primary btn-lg flex-grow-1"
+                >
+                  <i class="fas fa-book-reader me-2"></i> Solicitar Préstamo
+                </a>
+
+                <button
+                  th:if="${user != null && libro.disponibles == 0}"
+                  class="btn btn-secondary btn-lg flex-grow-1"
+                  disabled
+                >
+                  <i class="fas fa-clock me-2"></i> Sin Stock
+                </button>
+
+                <a
+                  th:if="${user == null}"
+                  th:href="@{/login}"
+                  class="btn btn-primary btn-lg flex-grow-1"
+                >
+                  <i class="fas fa-sign-in-alt me-2"></i> Iniciar sesión para
+                  prestar
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="py-4 text-center text-muted small mt-auto">
+      <div class="container">&copy; 2025 Biblioteca App.</div>
+    </footer>
+  </body>
+</html>

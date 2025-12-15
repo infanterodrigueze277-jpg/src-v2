@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{admin/fragments/layout :: head('Gestión de Categorías')}"></head>
+
+<body>
+  <div th:replace="~{admin/fragments/layout :: sidebar('categorias')}"></div>
+
+  <div class="main-content">
+    <div th:replace="~{admin/fragments/layout :: topbar('Gestión de Categorías')}"></div>
+
+    <div class="d-flex justify-content-end mb-4">
+      <a th:href="@{/admin/categorias/nuevo}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i> Nueva Categoría
+      </a>
+    </div>
+
+    <div class="table-custom">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="categoria : ${categorias}">
+            <td th:text="${categoria.id}">1</td>
+            <td class="fw-bold" th:text="${categoria.nombre}">Nombre</td>
+            <td th:text="${categoria.descripcion}">Desc</td>
+            <td>
+              <span th:class="${categoria.activo ? 'badge bg-success' : 'badge bg-secondary'}"
+                th:text="${categoria.activo ? 'Activo' : 'Inactivo'}">
+                Activo
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a th:href="@{/admin/categorias/editar/{id}(id=${categoria.id})}"
+                  class="btn btn-action btn-outline-primary" title="Editar">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a th:if="${categoria.activo}" th:href="@{/admin/categorias/desactivar/{id}(id=${categoria.id})}"
+                  class="btn btn-action btn-outline-warning" onclick="return confirm('¿Desactivar categoría?')"
+                  title="Desactivar">
+                  <i class="fas fa-ban"></i>
+                </a>
+                <a th:if="${!categoria.activo}" th:href="@{/admin/categorias/activar/{id}(id=${categoria.id})}"
+                  class="btn btn-action btn-outline-success" title="Activar">
+                  <i class="fas fa-check-circle"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script th:replace="~{admin/fragments/layout :: scripts}"></script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{admin/fragments/layout :: head('Gestión de Libros')}"></head>
+
+<body>
+  <div th:replace="~{admin/fragments/layout :: sidebar('libros')}"></div>
+
+  <div class="main-content">
+    <div th:replace="~{admin/fragments/layout :: topbar('Gestión de Libros')}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <div class="btn-group">
+        <a href="/admin/export/libros.csv" class="btn btn-outline-secondary btn-sm"><i class="fas fa-file-csv me-1"></i>
+          CSV</a>
+        <a href="/admin/export/libros.xlsx" class="btn btn-outline-success btn-sm"><i
+            class="fas fa-file-excel me-1"></i> Excel</a>
+        <a href="/admin/export/libros.pdf" class="btn btn-outline-danger btn-sm"><i class="fas fa-file-pdf me-1"></i>
+          PDF</a>
+      </div>
+      <a th:href="@{/admin/libros/nuevo}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i> Nuevo Libro
+      </a>
+    </div>
+
+    <div class="table-custom">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Editorial</th>
+            <th>Categoría</th>
+            <th>Copias</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="libro : ${libros}">
+            <td th:text="${libro.id}">1</td>
+            <td class="fw-bold" th:text="${libro.titulo}">Título</td>
+            <td th:text="${libro.autor.nombre}">Autor</td>
+            <td th:text="${libro.editorial != null ? libro.editorial.nombre : '-'}">
+              Editorial
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border" th:text="${libro.categoria.nombre}">Cat</span>
+            </td>
+            <td>
+              <span
+                th:class="${'badge ' + (libro.disponibles > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger')}"
+                th:text="${libro.disponibles + ' / ' + libro.copias}">
+                5/5
+              </span>
+            </td>
+            <td>
+              <span th:class="${libro.activo ? 'badge bg-success' : 'badge bg-secondary'}"
+                th:text="${libro.activo ? 'Activo' : 'Inactivo'}">
+                Activo
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a th:href="@{/admin/libros/editar/{id}(id=${libro.id})}" class="btn btn-action btn-outline-primary"
+                  title="Editar">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a th:if="${libro.activo}" th:href="@{/admin/libros/desactivar/{id}(id=${libro.id})}"
+                  class="btn btn-action btn-outline-warning"
+                  onclick="return confirm('¿Seguro que deseas desactivar este libro?')" title="Desactivar">
+                  <i class="fas fa-ban"></i>
+                </a>
+                <a th:if="${!libro.activo}" th:href="@{/admin/libros/activar/{id}(id=${libro.id})}"
+                  class="btn btn-action btn-outline-success" title="Activar">
+                  <i class="fas fa-check-circle"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script th:replace="~{admin/fragments/layout :: scripts}"></script>
+</body>
+
+</html>
